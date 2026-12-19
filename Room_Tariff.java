@@ -1,10 +1,14 @@
+import java.util.Scanner;
+
 public class Room_Tariff {
     public static void main(String[] args) {
-        char room = 'D';
-        int nights = 3;
-        boolean peakSeason = true;
-        boolean weekend = true;
-        boolean breakfast = true;
+        Scanner sc = new Scanner(System.in);
+
+        char room = sc.next().trim().toUpperCase().charAt(0);
+        int nights = sc.nextInt();
+        boolean peakSeason = sc.nextBoolean();
+        boolean weekend = sc.nextBoolean();
+        boolean breakfast = sc.nextBoolean();
 
         double baseRate;
         switch (room) {
@@ -19,6 +23,7 @@ public class Room_Tariff {
                 break;
             default:
                 System.out.println("Invalid Room Type");
+                sc.close();
                 return;
         }
 
@@ -37,5 +42,7 @@ public class Room_Tariff {
 
         System.out.printf("Nightly Rate : Rs %.2f%n", nightlyRate);
         System.out.printf("%d-Night Total: Rs %.2f%n", nights, total);
+
+        sc.close();
     }
 }

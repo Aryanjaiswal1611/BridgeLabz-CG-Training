@@ -4,9 +4,9 @@ public class Quadratic_Equation {
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
 
-        int score = 780;
-        double income = 900000;
-        double debt = 32;
+        int score = sc.nextInt();
+        double income = sc.nextDouble();
+        double debt = sc.nextDouble();
 
         if (score < 600) {
             System.out.println("Loan Decision: Rejected");
